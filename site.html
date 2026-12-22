@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAEGA TEAM — Nous Hermes Engineering Setup</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); border-color: var(--accent); }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .home-btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .home-btn:hover { border-color: var(--accent); }
+    h1 { font-size: 1.75rem; margin: 0 0 0.5rem; color: #f8fafc; }
+    h2 { font-size: 1.25rem; margin: 1.6rem 0 0.6rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+    h3 { font-size: 1.05rem; margin: 1.1rem 0 0.4rem; color: var(--accent-2); }
+    p { margin: 0.5rem 0 0.85rem; }
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 1.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+    .card.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+    .card.clickable:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin-top: 0; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      margin-bottom: 0.4rem;
+    }
+    .badge.ok { color: var(--ok); }
+    .badge.warn { color: var(--warn); }
+    .badge.danger { color: var(--danger); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); color: #f8fafc; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .diagram-box {
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin: 1rem 0 1.25rem;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    pre.code {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    ul { padding-left: 1.25rem; margin: 0.4rem 0 0.9rem; }
+    li { margin-bottom: 0.35rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .callout {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout.ok { border-left-color: var(--ok); }
+    footer {
+      max-width: 1120px;
+      margin: 2rem auto 0;
+      padding: 1rem 1.25rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <button class="brand" onclick="showPage('home')">MAEGA TEAM · Nous Hermes Setup</button>
+      <nav aria-label="Primary navigation">
+        <button class="nav-btn active" data-target="home" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" data-target="budget" onclick="showPage('budget')">1. Budget</button>
+        <button class="nav-btn" data-target="team" onclick="showPage('team')">2. Team Arch</button>
+        <button class="nav-btn" data-target="webdev" onclick="showPage('webdev')">3A. Web Dev &amp; Critique</button>
+        <button class="nav-btn" data-target="cyber" onclick="showPage('cyber')">3B. Release Cyber</button>
+        <button class="nav-btn" data-target="devops" onclick="showPage('devops')">3C. DevOps &amp; Hosting</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <h1>MAEGA TEAM — Complete Nous Hermes Engineering Setup</h1>
+      <p class="subtitle">Standalone interactive handbook for a 5-person web engineering org (4 developers in the Philippines + 1 technical lead in the US) running Nous Hermes Cloud + Local agents with strict maker-checker code review, release-gated non-gated cybersecurity auditing, and automated DevOps deployment.</p>
+
+      <div class="grid">
+        <div class="card clickable" onclick="showPage('budget')">
+          <span class="badge ok">Concern 1</span>
+          <h3>Budget &amp; Cost Architecture</h3>
+          <p>Shared Nous Portal org credits + BYOK DeepSeek V4.1-Flash &amp; Claude Opus 5.6 (<code>high</code>) / Sonnet 5.6 (<code>low/med</code>). Target: $400–$850/mo for 5 heavy devs.</p>
+        </div>
+        <div class="card clickable" onclick="showPage('team')">
+          <span class="badge">Concern 2</span>
+          <h3>5-Person Team Architecture</h3>
+          <p>Nous Portal Org (<code>MAEGA TEAM</code>), Groups, Team Gateway, Portal MCP, local + Cloud Hermes, Git Agent Distributions, and <code>RoomLink</code>.</p>
+        </div>
+        <div class="card clickable" onclick="showPage('webdev')">
+          <span class="badge">Concern 3A</span>
+          <h3>Web Dev &amp; Critique Pipeline</h3>
+          <p>Strict maker-checker separation, fresh-context read-only critics, specialized lanes, anti-loop bounds, and quality metrics against silent decay.</p>
+        </div>
+        <div class="card clickable" onclick="showPage('cyber')">
+          <span class="badge warn">Concern 3B</span>
+          <h3>Release-Gate Cybersecurity</h3>
+          <p>Minimal daily cyber spend; full non-gated adversarial audit in Staging (<code>MiMo-V2.6-Flash/Pro</code>, <code>DeepSeek-V4.1-Flash-1214</code>, <code>Semgrep MCP</code>).</p>
+        </div>
+        <div class="card clickable" onclick="showPage('devops')">
+          <span class="badge ok">Concern 3C</span>
+          <h3>DevOps Bot &amp; Hosting</h3>
+          <p>Dedicated <code>devops-bot</code> agent across Dev → Staging (Cyber Arena) → Prod. Hostinger KVM 2/4 + Coolify/Dokploy vs. Railway, Vercel, Fly.io, Render.</p>
+        </div>
+      </div>
+
+      <h2>End-to-End Architecture Overview</h2>
+      <div class="diagram-box">
+        <div class="diagram-caption">Complete flow from Nous Portal Team Gateway through Builder, Critics, Release Cyber Gate, and DevOps Deployment.</div>
+        <pre class="mermaid">
+flowchart LR
+  U[5 Devs PH + US Lead] --> GW[Nous Portal Team Gateway]
+  GW --> ARCH[Architect: Opus 5.6 high]
+  ARCH --> DEV[Builder: DeepSeek V4.1-Flash]
+  DEV --> CI[Fast CI + Semgrep SAST]
+  CI --> CRIT[Fresh Read-Only Critics]
+  CRIT -->|P0/P1 Fix Loop max 2| DEV
+  CRIT -->|Pass| DEVENV[Dev Auto-Deploy]
+  DEVENV -->|Release Branch| STG[Staging Cyber Arena]
+  STG --> CYB[Non-Gated Cyber Auditors]
+  CYB -->|Exploit Found| ARCH
+  CYB -->|Clean Sign-Off| PROD[Prod Deploy via devops-bot + Human Gate]
+        </pre>
+      </div>
+
+      <h2>Markdown Source Index (GitHub Pages Mirror)</h2>
+      <ul>
+        <li><a href="index.md">Hub &amp; Table of Contents (index.md)</a></li>
+        <li><a href="01-budget-and-cost.md">Concern 1: Budget &amp; Cost Architecture (01-budget-and-cost.md)</a></li>
+        <li><a href="02-team-architecture.md">Concern 2: 5-Person Team Architecture (02-team-architecture.md)</a></li>
+        <li><a href="03-web-dev-and-critique-pipeline.md">Concern 3A: Web Dev &amp; Critique Pipeline (03-web-dev-and-critique-pipeline.md)</a></li>
+        <li><a href="04-release-cybersecurity-audit.md">Concern 3B: Release-Gate Cybersecurity Audit (04-release-cybersecurity-audit.md)</a></li>
+        <li><a href="05-devops-and-hosting.md">Concern 3C: DevOps Agent &amp; Hosting Matrix (05-devops-and-hosting.md)</a></li>
+        <li><a href="version_history.md">Skill Version History (version_history.md)</a></li>
+      </ul>
+    </section>
+
+    <!-- CONCERN 1: BUDGET -->
+    <section id="budget" class="page">
+      <div class="breadcrumb">
+        <span>Concern 1 / Budget &amp; Cost Architecture</span>
+        <button class="home-btn" onclick="showPage('home')">← Home</button>
+      </div>
+      <h1>Concern 1: Budget &amp; Cost Architecture</h1>
+      <p>Minimize spend across 5 heavy web-app developers without sacrificing architectural intelligence by pairing <strong>DeepSeek-V4.1-Flash-1214</strong> for 80–90% of daily execution with <strong>Claude Opus 5.6 (<code>high</code>)</strong> for architecture and <strong>Claude Sonnet 5.6 (<code>low/med</code>)</strong> for targeted debugging.</p>
+
+      <div class="callout warn">
+        <strong>Critical Effort-Curve Rule:</strong> Never run Claude Sonnet 5.6 on <code>high</code> or <code>xhigh</code> (it costs nearly as much as Opus 5.6 while scoring lower), and never run Opus 5.6 on <code>max</code> ($11.37/task). Keep Architect on <strong>Opus 5.6 <code>high</code></strong> ($2.12/task, AA 61.2) and escalate to <code>xhigh</code> ($3.35/task) only for hard bugs.
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">Token routing and monthly spend cap flow across the 5-person org.</div>
+        <pre class="mermaid">
+flowchart TD
+  POOL[Shared Org Credit Pool + BYOK Keys] --> CAP1[4 PH Devs: $100-$150/mo soft cap each]
+  POOL --> CAP2[1 US Lead / Architect: $200/mo soft cap]
+  POOL --> CAP3[Release Cyber &amp; DevOps Bot: $50-$100/mo]
+  CAP1 --> DS[85% DeepSeek V4.1-Flash: $0.15/$0.60 or DeepInfra $0.098/$0.294]
+  CAP1 --> SN[10% Sonnet 5.6 low/med: $0.55-$0.73/task]
+  CAP2 --> OP[Opus 5.6 high: $2.12/task]
+  CAP3 --> CYB[Non-Gated Cyber: MiMo-V2.6 + DeepSeek V4.1-Flash]
+        </pre>
+      </div>
+
+      <h2>Monthly Cost Comparison (5 Heavy Web-App Developers)</h2>
+      <table>
+        <thead>
+          <tr><th>Stack Option</th><th>Est. Monthly Total</th><th>Coding Quality</th><th>Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>5 × Nous Portal Plus ($20/mo each)</strong></td>
+            <td>$100/mo base (hits caps fast)</td>
+            <td>Insufficient for heavy multi-file apps</td>
+            <td>Too tight for 5 heavy devs; use as baseline + org credit top-up or BYOK.</td>
+          </tr>
+          <tr>
+            <td><strong>ChatGPT Business linked to Nous Portal</strong></td>
+            <td>~$150–$180/mo seats + overages</td>
+            <td>Strong general coding, weaker multi-model critic diversity</td>
+            <td>Good secondary critic lane, not optimal as sole engine.</td>
+          </tr>
+          <tr>
+            <td><strong>Recommended: Shared Nous Portal Org + Direct BYOK (DeepSeek V4.1-Flash + Claude Opus/Sonnet 5.6)</strong></td>
+            <td><strong>$400–$850/mo</strong> ($80–$170/dev)</td>
+            <td>Top-tier architecture + fast cheap iteration + model diversity</td>
+            <td><strong>Best ROI.</strong> Enforces per-member spend caps and zero seat tax on hosting.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>References</h2>
+      <ul>
+        <li><a href="https://portal.nousresearch.com" target="_blank" rel="noopener noreferrer">Nous Research Portal</a></li>
+        <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek API Pricing Documentation</a></li>
+        <li><a href="https://deepinfra.com/pricing" target="_blank" rel="noopener noreferrer">DeepInfra Inference Pricing</a></li>
+        <li><a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude API Pricing</a></li>
+      </ul>
+    </section>
+
+    <!-- CONCERN 2: TEAM ARCHITECTURE -->
+    <section id="team" class="page">
+      <div class="breadcrumb">
+        <span>Concern 2 / 5-Person Team Architecture</span>
+        <button class="home-btn" onclick="showPage('home')">← Home</button>
+      </div>
+      <h1>Concern 2: 5-Person Development Team Architecture</h1>
+      <p>Organize <strong>MAEGA TEAM</strong> (4 developers in the Philippines + 1 technical lead/manager in the US) under a single Nous Portal Org with role-based Groups, centralized Team Gateway routing, shared Git Agent Distributions, and local + Cloud Hermes workspaces.</p>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">Org topology: Nous Portal Org, Groups, Team Gateway, Local + Cloud Hermes, and shared Git Agent Distribution.</div>
+        <pre class="mermaid">
+flowchart TB
+  ORG[Nous Portal Org: MAEGA TEAM] --> G1[Group: Lead-Architect US]
+  ORG --> G2[Group: Fullstack-Devs PH x4]
+  ORG --> G3[Group: CI-Critics &amp; DevOps Bots]
+  G1 --> GW[Nous Portal Team Gateway + Spend Caps]
+  G2 --> GW
+  G3 --> GW
+  GW --> MCP[Portal MCP + GitHub MCP + Semgrep MCP]
+  G1 --> L1[Local Hermes + Webapp :9120]
+  G2 --> L2[Local Hermes + Git Worktrees]
+  G3 --> CL[Hermes Cloud Agents]
+  DIST[Private Git Agent Distribution Repo] -.->|Syncs config.yaml &amp; SKILL.md| L1
+  DIST -.->|Syncs config.yaml &amp; SKILL.md| L2
+  DIST -.->|Syncs config.yaml &amp; SKILL.md| CL
+        </pre>
+      </div>
+
+      <h2>Member Onboarding &amp; Role Matrix</h2>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Location</th><th>Hermes Runtime</th><th>Default Profile</th><th>Escalation Profile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Technical Lead / Architect (1)</td><td>US</td><td>Local Hermes + Cloud</td><td><code>architect</code> (Opus 5.6 <code>high</code>)</td><td>Opus 5.6 <code>xhigh</code></td></tr>
+          <tr><td>Full-Stack Devs (3 · M1/M2 Air)</td><td>Philippines</td><td>Thin-Client Desktop v1.0.8 → Hermes Cloud + KVM 4 SSH</td><td><code>dev</code> (DeepSeek V4.1-Flash)</td><td>Sonnet 5.6 <code>low/med</code></td></tr>
+          <tr><td>Full-Stack Dev (1 · M4 Pro)</td><td>Philippines</td><td>Heavy Local (Worktrees/Docker) + Cloud</td><td><code>dev</code> (DeepSeek V4.1-Flash)</td><td>Sonnet 5.6 <code>low/med</code></td></tr>
+          <tr><td>Critique &amp; Review Bots</td><td>Hermes Cloud / CI</td><td>Read-only Ephemeral</td><td><code>critic-logic</code> / <code>critic-tests</code></td><td>Cross-family model</td></tr>
+          <tr><td>Release Cyber Auditor</td><td>Staging Runner</td><td>Read-only Ephemeral</td><td><code>cyber-auditor</code> (MiMo-V2.6 + DeepSeek)</td><td>Manual US Lead review</td></tr>
+          <tr><td>Deployment DevOps Bot</td><td>Hostinger / CI</td><td>Scoped Token</td><td><code>devops-bot</code> (DeepSeek V4.1-Flash)</td><td>Human Prod Gate</td></tr>
+        </tbody>
+      </table>
+
+      <h2>References</h2>
+      <ul>
+        <li><a href="https://portal.nousresearch.com" target="_blank" rel="noopener noreferrer">Nous Portal Organization Console</a></li>
+        <li><a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer">Nous Hermes Agent Documentation</a></li>
+        <li><a href="https://www.youtube.com/watch?v=S8fc9na4pA8" target="_blank" rel="noopener noreferrer">YouTube: Tech With Tim — Everything New in Hermes Agent (Full Setup Guide)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=Ta2wg6xPaY4" target="_blank" rel="noopener noreferrer">YouTube: Sharbel A. — Learn 95% of Hermes Agent in 31 Minutes</a></li>
+      </ul>
+    </section>
+
+    <!-- CONCERN 3A: WEB DEV & CRITIQUE -->
+    <section id="webdev" class="page">
+      <div class="breadcrumb">
+        <span>Concern 3A / Web Dev &amp; Critique Pipeline</span>
+        <button class="home-btn" onclick="showPage('home')">← Home</button>
+      </div>
+      <h1>Concern 3A: Critique-Heavy Agentic Web Development</h1>
+      <p>The defining 2026 engineering discipline is <strong>strict maker-checker separation</strong>: the agent that writes code never grades it, and every critic runs in a <strong>fresh context window</strong> with <strong>read-only permissions</strong>.</p>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">Maker-checker pipeline with specialized parallel critic lanes, bounded fix loop, and quality telemetry.</div>
+        <pre class="mermaid">
+flowchart LR
+  SPEC[1. Architect Spec: Opus 5.6 high] --> BUILD[2. Builder: DeepSeek V4.1-Flash]
+  BUILD --> FAST[3. Fast CI: Lint + Unit + Semgrep SAST]
+  FAST -->|Pass| L1[Critic Lane A: Logic &amp; Edge Cases]
+  FAST -->|Pass| L2[Critic Lane B: Test-Gaming &amp; Spec Audit]
+  FAST -->|Pass| L3[Critic Lane C: UI/API Contract &amp; Perf]
+  L1 --> GATE{P0/P1 Findings?}
+  L2 --> GATE
+  L3 --> GATE
+  GATE -->|Yes, iter &lt;= 2| BUILD
+  GATE -->|Yes, iter &gt; 2| ESC[Escalate to US Tech Lead]
+  GATE -->|No P0/P1| MERGE[Merge to Dev]
+        </pre>
+      </div>
+
+      <h2>2026 Best Practices Embedded in This Pipeline</h2>
+      <ul>
+        <li><strong>Split Critique into Specialized Lanes &amp; Models:</strong> Cross-family model inversion (e.g., Builder on DeepSeek V4.1-Flash, Critics on Claude Sonnet 5.6 <code>low/med</code> + GPT/Qwen) catches ~10% more real bugs than single-family self-review and avoids full-repo attention dilution (SWE-PRBench).</li>
+        <li><strong>Prompt Critics Without Losing Recall or Looping Forever:</strong> Enforce an explicit <em>"What NOT to flag"</em> block (no style nits, no speculative refactors), require file:line + concrete failure scenario for every finding, gate only <strong>P0/P1</strong> severities, and hard-cap automated fix loops at <strong>2 iterations</strong> (or pause auto re-review after 5 commits).</li>
+        <li><strong>Anti-Test-Gaming Check:</strong> Dedicated test-audit lane explicitly checks whether the Builder weakened assertions or mocked away broken logic (ImpossibleBench showed 54% test-gaming without this check).</li>
+        <li><strong>Track Quality Metrics Against Silent Decay:</strong> Target <strong>&lt;10% effective false-positive rate</strong> (Tricorder standard), track developer accept/dismiss ratios per lane, and prune noisy rules weekly.</li>
+      </ul>
+
+      <h2>Curated 2026 YouTube Research</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=4UtrRVtUN_g" target="_blank" rel="noopener noreferrer">YouTube: Daksh Gupta (Greptile) — How to Build an AI Code Review Agent</a></li>
+        <li><a href="https://www.youtube.com/watch?v=nItsfXwujjg" target="_blank" rel="noopener noreferrer">YouTube: Patrick Ellis — Anthropic's NEW Claude Code Review Agent (Full Open Source Workflow)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=ElYxdpYi4U0" target="_blank" rel="noopener noreferrer">YouTube: Zen van Riel — The Agentic Engineer Workflow You Need In 2026</a></li>
+        <li><a href="https://www.youtube.com/watch?v=AbpyqAfxZ8c" target="_blank" rel="noopener noreferrer">YouTube: Owain Lewis — I Built an Agentic Software Factory with Codex and Claude Code</a></li>
+        <li><a href="https://www.orcarouter.ai/blog/ai-code-review" target="_blank" rel="noopener noreferrer">Article: OrcaRouter — AI Code Review Benchmarks &amp; Best Practices</a></li>
+        <li><a href="https://www.augmentcode.com/guides/adversarial-code-review" target="_blank" rel="noopener noreferrer">Guide: Augment Code — Adversarial Code Review</a></li>
+      </ul>
+    </section>
+
+    <!-- CONCERN 3B: RELEASE CYBERSECURITY -->
+    <section id="cyber" class="page">
+      <div class="breadcrumb">
+        <span>Concern 3B / Release-Gate Cybersecurity</span>
+        <button class="home-btn" onclick="showPage('home')">← Home</button>
+      </div>
+      <h1>Concern 3B: Release-Gate Cybersecurity Adversarial Audit</h1>
+      <p><strong>Daily Dev vs. Release Cadence:</strong> During daily development, spend minimal tokens on cybersecurity—only fast deterministic checks (<code>Semgrep MCP</code>, secret scanning, dependency audit). Run full <strong>LLM adversarial red-teaming ONLY at release cut</strong> in an isolated <strong>Staging Cyber Arena</strong>.</p>
+
+      <div class="callout ok">
+        <strong>PH + US Team Advantage (No US/EU Gating Bottleneck):</strong> Because 4 developers are in the Philippines and there is no US/EU regulatory mandate for gated frontier cyber programs, MAEGA TEAM can run open-weight / non-gated high-performance models immediately with zero vetting waitlists.
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">Two-speed security architecture: lightweight daily hygiene vs. heavy non-gated adversarial audit in Staging.</div>
+        <pre class="mermaid">
+flowchart TB
+  subgraph Daily Dev Loop
+    PR[Feature PR] --> SAST[Semgrep MCP + Gitleaks + npm audit]
+    SAST --> DEV[Merge to dev]
+  end
+  subgraph Release Gate in Staging Cyber Arena
+    DEV -->|Release Tag| STG[Isolated Staging Deploy + Synthetic Data]
+    STG --> RED1[Auditor 1: Xiaomi MiMo-V2.6-Flash/Pro]
+    STG --> RED2[Auditor 2: DeepSeek-V4.1-Flash-1214]
+    STG --> DAST[Deterministic DAST: OWASP ZAP / Nuclei]
+    RED1 --> TRIAGE{Verified Exploit PoC?}
+    RED2 --> TRIAGE
+    DAST --> TRIAGE
+    TRIAGE -->|Yes| FIX[Return to Architect: Opus 5.6 high]
+    FIX --> STG
+    TRIAGE -->|No Critical/High| SIGN[Release Sign-Off for Prod]
+  end
+        </pre>
+      </div>
+
+      <h2>Non-Gated vs. Gated Cybersecurity Models (Dec 2026)</h2>
+      <table>
+        <thead>
+          <tr><th>Model / Tool</th><th>Access</th><th>CyberGym / Capability</th><th>Role in MAEGA Pipeline</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Xiaomi MiMo-V2.6-Flash / Pro</strong></td><td>Non-gated (MIT, 1M ctx)</td><td>95.1% / 94.0% (self-reported CyberGym)</td><td>Primary release-gate adversarial auditor</td></tr>
+          <tr><td><strong>DeepSeek-V4.1-Flash-1214</strong></td><td>Non-gated API / Open</td><td>88.1% CyberGym (1017 baseline)</td><td>Secondary cross-family exploit &amp; authz auditor</td></tr>
+          <tr><td><strong>Semgrep MCP + Gitleaks</strong></td><td>Free (&lt;=10 contributors)</td><td>Deterministic SAST &amp; secret detection</td><td>Always-on daily PR gate ($0 LLM cost)</td></tr>
+          <tr><td><strong>OpenAI GPT-6.2 Cyber (Daybreak Blue)</strong></td><td>Gated (application)</td><td>Frontier defensive cyber</td><td>Optional future upgrade via US Lead</td></tr>
+          <tr><td><strong>Google Gemini Titanium (Fairwind Beacon)</strong></td><td>Gated (trusted partners)</td><td>Frontier vulnerability discovery</td><td>Optional future upgrade</td></tr>
+          <tr><td><strong>Claude Mythos 5.2</strong></td><td>Gated</td><td>Frontier cyber reasoning</td><td>Optional future upgrade</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Curated Cybersecurity &amp; Red-Teaming YouTube Research</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=uU7l70oSy5U" target="_blank" rel="noopener noreferrer">YouTube: Jax S. (TheZaraAI) — How to Red Team an AI Model in 2026 (5 Tools I Actually Use)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=eYIoblZK-GA" target="_blank" rel="noopener noreferrer">YouTube: dailytechhackglobal — AI Agents Are Finding Leaked Secrets Faster</a></li>
+        <li><a href="https://www.youtube.com/watch?v=gUNXZMcd2jU" target="_blank" rel="noopener noreferrer">YouTube: IBM Technology — OWASP's Top 10 Ways to Attack LLMs</a></li>
+        <li><a href="https://semgrep.dev" target="_blank" rel="noopener noreferrer">Semgrep Static Analysis &amp; MCP</a></li>
+      </ul>
+    </section>
+
+    <!-- CONCERN 3C: DEVOPS & HOSTING -->
+    <section id="devops" class="page">
+      <div class="breadcrumb">
+        <span>Concern 3C / DevOps Bot &amp; Hosting</span>
+        <button class="home-btn" onclick="showPage('home')">← Home</button>
+      </div>
+      <h1>Concern 3C: Deployment DevOps Agent &amp; Hosting Strategy</h1>
+      <p>Pair a dedicated <strong><code>devops-bot</code></strong> Hermes profile (scoped deploy tokens, zero direct Prod SSH without human approval) with a 3-tier environment topology: <strong>Dev → Staging (Cyber Arena) → Prod</strong>.</p>
+
+      <div class="diagram-box">
+        <div class="diagram-caption">Automated Dev/Staging deployment with human-approved Production promotion and instant rollback.</div>
+        <pre class="mermaid">
+flowchart LR
+  GIT[GitHub Repo] -->|Push to dev| BOT[devops-bot: Hermes + Coolify/Dokploy API]
+  BOT --> DEV[Dev Env: dev.app.domain]
+  GIT -->|Release PR| STG[Staging Cyber Arena: stg.app.domain]
+  STG -->|Cyber Sign-Off| APPROVE{US Lead Human Approval}
+  APPROVE -->|Approved| PROD[Prod Env: app.domain]
+  PROD -->|Healthcheck Fail| ROLL[Auto Rollback to Previous Image]
+        </pre>
+      </div>
+
+      <h2>Hosting Comparison: Keeping Hostinger vs. Managed PaaS</h2>
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>Est. Monthly Cost (5 Devs)</th><th>Hermes Auto-Deploy Fit</th><th>Pros / Cons</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hostinger KVM 2/4 + Coolify or Dokploy (Recommended)</strong></td>
+            <td><strong>~$7–$15/mo</strong> ($0/seat)</td>
+            <td><strong>Excellent</strong> (REST API, Webhooks, Coolify/Dokploy MCP)</td>
+            <td>Keeps your current Hostinger vendor; zero per-seat tax; runs Dev + Staging + Prod + Postgres/Redis on one or two VPS nodes.</td>
+          </tr>
+          <tr>
+            <td><strong>Railway Pro</strong></td>
+            <td>$20/mo workspace + usage (unlimited seats)</td>
+            <td>Excellent (CLI + GraphQL API)</td>
+            <td>Zero VPS maintenance; great if you want managed PaaS without per-seat fees.</td>
+          </tr>
+          <tr>
+            <td><strong>Vercel Pro</strong></td>
+            <td>$100/mo ($20 × 5 seats) + usage</td>
+            <td>Great for Next.js frontends</td>
+            <td>Expensive seat tax for 5 devs; pair Hobby/free or self-hosted Coolify instead.</td>
+          </tr>
+          <tr>
+            <td><strong>Fly.io / Render</strong></td>
+            <td>~$25–$95/mo + seat tiers</td>
+            <td>Good (CLI / Blueprints)</td>
+            <td>Strong global edge (Fly.io) or managed simplicity (Render), higher cost at 5 seats.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>References</h2>
+      <ul>
+        <li><a href="https://www.hostinger.com/vps-hosting" target="_blank" rel="noopener noreferrer">Hostinger KVM VPS Hosting</a></li>
+        <li><a href="https://coolify.io" target="_blank" rel="noopener noreferrer">Coolify Self-Hosted PaaS (Apache 2.0)</a></li>
+        <li><a href="https://dokploy.com" target="_blank" rel="noopener noreferrer">Dokploy Lightweight Docker PaaS</a></li>
+        <li><a href="https://railway.com/pricing" target="_blank" rel="noopener noreferrer">Railway Pricing</a></li>
+        <li><a href="https://www.youtube.com/watch?v=YHAoNaYW-Dk" target="_blank" rel="noopener noreferrer">YouTube: Lead Gen Jay — Full AI Employee Setup with Agent Skills</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>MAEGA TEAM · Nous Hermes Skill Reference (<code>hermes-maega-dev-setup</code> v1.3.0)</span>
+    <span>Last Updated: 2026-12-22 · Standalone Offline-Capable HTML Viewer</span>
+  </footer>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+
+    async function renderVisibleMermaid(sectionEl) {
+      const nodes = sectionEl.querySelectorAll('pre.mermaid:not([data-processed="true"])');
+      if (nodes.length > 0) {
+        try {
+          await mermaid.run({ nodes });
+        } catch (err) {
+          console.warn('Mermaid render fallback:', err);
+        }
+      }
+    }
+
+    window.showPage = function(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      const target = document.getElementById(id) || document.getElementById('home');
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderVisibleMermaid(target);
+    };
+
+    renderVisibleMermaid(document.getElementById('home'));
+  </script>
+</body>
+</html>
