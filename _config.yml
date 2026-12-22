@@ -1,0 +1,21 @@
+title: "MAEGA TEAM — Nous Hermes v1.0.8 Engineering Playbook"
+description: "Budget, 5-person hardware-tiered team architecture, critique-heavy maker-checker web dev, release-gate non-gated cybersecurity auditing, and DevOps hosting."
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+relative_links:
+  enabled: true
+  collections: true
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - GEMINI.md
+  - llms.txt
+  - llms-full.txt
+  - .agents
+  - scripts
+  - "*.bak"
+  - "*.tmp"
+  - "*.log"
