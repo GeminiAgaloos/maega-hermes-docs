@@ -1,12 +1,14 @@
 # Version History (`hermes-maega-dev-setup`)
 
 **Breadcrumb:** [Home (Index)](./index.md) > **Version History**
-**Navigation:** [Home (Index)](./index.md) | [1. Budget](./01-budget-and-cost.md) | [2. Team Architecture](./02-team-architecture.md) | [3. Web Dev & Critique](./03-web-dev-and-critique-pipeline.md) | [4. Release Cybersecurity](./04-release-cybersecurity-audit.md) | [5. DevOps & Hosting](./05-devops-and-hosting.md) | [Standalone Web Viewer](./site.html) | **Version History**
+**Navigation:** [Home (Index)](./index.md) | [1. Budget](./01-budget-and-cost.md) | [2. Team Architecture](./02-team-architecture.md) | [3. Web Dev & Critique](./03-web-dev-and-critique-pipeline.md) | [4. Release Cybersecurity](./04-release-cybersecurity-audit.md) | [5. DevOps & Hosting](./05-devops-and-hosting.md) | [6. Releases, Security & Clients](./06-releases-security-and-clients.md) | [Standalone Web Viewer](./site.html) | **Version History**
 
 *Lazy-loaded changelog — never pre-loaded on routine agent turns.*
 
 | Version | Updated (America/Detroit) | Summary of Changes |
 | :--- | :--- | :--- |
+| `v1.5.0` | `2026-12-28 11:55:00 EST` | Added cross-linked GitHub Pages Concern 4 guide ([`06-releases-security-and-clients.md`](./06-releases-security-and-clients.md)) consolidating December 2026 Hermes Agent releases (`v1.0.0`–`v1.1.2` Stable + `v1.1.2+canary.20261228`), `skills.sh` & `ClawHub` removal with the 350-repository revocation blocklist and MAEGA TEAM lockdown commands, 30-day sentiment comparing Caffeinated Code `Hermes` (`vburojevic/hermes`) vs. Official Hermes Agent `v1.1.2`, and iPhone-to-MacBook Pro Tailscale remote access architectures (`tailscale serve --bg 9120` vs. port `8642` + `hermes serve`). Updated `index.md`, `README.md`, `404.md`, and `05-devops-and-hosting.md` cross-links to `v1.1.2` Stable baseline. |
+| `v1.4.0` | `2026-12-27 23:06:38 EST` | Updated skill runtime baseline (`hermes-maega-dev-setup`) from `v1.0.8` to **Nous Hermes Agent `v1.1.2` Stable** (Dec 27, 2026), incorporating `v1.1.0` ("The Marquee Release") `approvals.tools`, Plugin SDK (`hermes_sdk`), 16-action batched Computer Use, `v1.1.1` Mobile sign-in fix (`#175946`) and rolling-window subagent queue, and `v1.1.2` gateway memory release and known browser cross-machine issue (`#177635`). |
 | `v1.3.0` | `2026-12-22 06:28:00 EST` | Renamed skill (`hermes-maega-dev-setup`), org references (`MAEGA TEAM`), onboarding script defaults (`maega-kvm4-build`), and dedicated public Zero-PII GitHub Pages repository (`GeminiAgaloos/maega-hermes-docs`) across all 12 files. |
 | `v1.2.0` | `2026-12-22 05:10:00 EST` | Added executable M1/M2 MacBook Air thin-client onboarding script (`scripts/onboard_m1_m2_thin_client.sh` with hardware/RAM check, Ollama/Docker warnings, `v1.0.8` thin-client `config.yaml`, `.env.example` `chmod 600`, and Hostinger KVM 4 `hermes machines` SSH registration); published dedicated public Zero-PII GitHub Pages repository (`GeminiAgaloos/maega-hermes-docs`) with Jekyll `_config.yml` (CWE-548 `exclude:`) and GitHub Actions Pages workflow. |
 | `v1.1.0` | `2026-12-22 03:25:00 EST` | Updated runtime baseline to **Nous Hermes Agent `v1.0.8` Stable** (Dec 19, 2026, commit `a6a7059`, 416 PRs: Shared Projects, Copy Agent to Cloud, staggered cron, HMAC webhook queues, shell hooks, 5 auto-waived Linux Desktop E2E shards); added **Future Upgrades & Canary Roadmap** (`v1.1.0` shared-chat safety controls from Canary `20261221`, slow SSH gateway recovery, `ai-usage-strip`, `Hermes Evolution`); refactored Philippines team architecture & budget into **Tier A (3 M1/M2 MacBook Airs -> Cloud-first thin clients + Hostinger KVM 4 SSH via `hermes machines`)** vs. **Tier B (1 M4 MacBook Pro + US M4 Pro Lead -> heavy local + Cloud)**. |
@@ -14,4 +16,4 @@
 
 ---
 
-**Navigation:** [<- Home (Index)](./index.md) | [5. DevOps & Hosting](./05-devops-and-hosting.md) | [Standalone Web Viewer](./site.html) | [404 Page](./404.md)
+**Navigation:** [<- Home (Index)](./index.md) | [5. DevOps & Hosting](./05-devops-and-hosting.md) | [6. Releases, Security & Clients](./06-releases-security-and-clients.md) | [Standalone Web Viewer](./site.html) | [404 Page](./404.md)

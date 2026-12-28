@@ -1,7 +1,7 @@
 # Concern 3C: DevOps Engineer Bot & Dev -> Staging -> Prod Hosting
 
 **Breadcrumb:** [Home (Index)](./index.md) > **5. DevOps & Hosting**
-**Navigation:** [Home (Index)](./index.md) | [1. Budget](./01-budget-and-cost.md) | [2. Team Architecture](./02-team-architecture.md) | [3. Web Dev & Critique](./03-web-dev-and-critique-pipeline.md) | [4. Release Cybersecurity](./04-release-cybersecurity-audit.md) | **5. DevOps & Hosting** | [Standalone Web Viewer](./site.html)
+**Navigation:** [Home (Index)](./index.md) | [1. Budget](./01-budget-and-cost.md) | [2. Team Architecture](./02-team-architecture.md) | [3. Web Dev & Critique](./03-web-dev-and-critique-pipeline.md) | [4. Release Cybersecurity](./04-release-cybersecurity-audit.md) | **5. DevOps & Hosting** | [6. Releases, Security & Clients](./06-releases-security-and-clients.md) | [Standalone Web Viewer](./site.html)
 
 *Version: `v1.0.0` | Updated: `2026-12-21 23:25:00 EST (America/Detroit)`*
 
@@ -89,4 +89,4 @@ compression:
 
 ---
 
-**Navigation:** [<- 4. Release Cybersecurity](./04-release-cybersecurity-audit.md) | [Home (Index)](./index.md) | **5. DevOps & Hosting** | [Standalone Web Viewer](./site.html) | [Version History](./version_history.md) | [404 Page](./404.md)
+**Navigation:** [<- 4. Release Cybersecurity](./04-release-cybersecurity-audit.md) | [Home (Index)](./index.md) | **5. DevOps & Hosting** | [Next: 6. Releases, Security & Clients ->](./06-releases-security-and-clients.md) | [Standalone Web Viewer](./site.html) | [Version History](./version_history.md) | [404 Page](./404.md)
