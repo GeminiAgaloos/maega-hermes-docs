@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# MAEGA TEAM — macOS Apple Silicon Onboarding & Audit Script (Nous Hermes v1.1.2 Stable)
+# MAEGA TEAM — macOS Apple Silicon Onboarding & Audit Script (Nous Hermes v1.1.3 Stable)
 # Purpose: Configure older M1/M2 MacBook Airs (8 GB / 16 GB) as lightweight Cloud-first
 #          thin clients for Nous Hermes Agent with zero local LLM weights, optional
 #          Hostinger KVM 4 remote SSH build offloading via `hermes machines`, and
-#          version-aware security/macOS audits (runnable on ANY MAEGA Mac via --audit-only).
+#          permanent supply-chain/plugin audits (runnable on ANY MAEGA Mac via --audit-only).
 # Usage:
 #   bash onboard_m1_m2_thin_client.sh [--dry-run] [--audit-only] [--ssh-host HOST] [--ssh-user USER] [--machine-name NAME] [--force]
 
@@ -19,16 +19,15 @@ HERMES_DIR="${HOME}/.hermes"
 CONFIG_FILE="${HERMES_DIR}/config.yaml"
 ENV_EXAMPLE="${HERMES_DIR}/.env.example"
 ENV_FILE="${HERMES_DIR}/.env"
-TARGET_STABLE="1.1.2"
-RETIRE_TEMP_AUDITS_AT="1.2.0"
+TARGET_STABLE="1.1.3"
 
 usage() {
   cat << 'EOF'
-MAEGA TEAM — macOS Apple Silicon Thin-Client Onboarding & Audit (Hermes v1.1.2 Stable)
+MAEGA TEAM — macOS Apple Silicon Thin-Client Onboarding & Audit (Hermes v1.1.3 Stable)
 
 Options:
   --dry-run             Preview all checks and generated files without modifying ~/.hermes
-  --audit-only          Run hardware, security, plugin, and macOS PTY audits only (safe on M4/M4 Pro too)
+  --audit-only          Run hardware, version, supply-chain, and plugin audits only (safe on M4/M4 Pro too)
   --ssh-host HOST       Optional Hostinger KVM 4 hostname/IP to register via `hermes machines`
   --ssh-user USER       SSH username for remote build host (default: dev)
   --machine-name NAME   Friendly machine name in `hermes machines` (default: maega-kvm4-build)
@@ -56,7 +55,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 echo "=================================================================="
-echo " MAEGA TEAM — macOS Hermes Onboarding & Security Audit (v1.5.0)"
+echo " MAEGA TEAM — macOS Hermes Onboarding & Security Audit (v1.6.0)"
 echo " Target Runtime: Nous Hermes Agent v${TARGET_STABLE} Stable (Cloud-First)"
 echo "=================================================================="
 
@@ -99,6 +98,10 @@ if command -v hermes >/dev/null 2>&1; then
   HERMES_RAW_VER="$(hermes --version 2>/dev/null | head -n1 || echo 'unknown')"
   HERMES_SEMVER="$(printf '%s' "${HERMES_RAW_VER}" | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)"
   echo "  CLI     : Found (${HERMES_RAW_VER})"
+  if [[ -n "${HERMES_SEMVER}" ]] && ! version_ge "${HERMES_SEMVER}" "${TARGET_STABLE}"; then
+    echo "  WARN    : Installed Hermes v${HERMES_SEMVER} is behind target Stable v${TARGET_STABLE}."
+    echo "            Run 'hermes update' (and update Desktop) to pull macOS wake SSH, PTY, and credential-masking fixes."
+  fi
 else
   echo "  CLI     : Not found in PATH."
   echo "            Install Hermes Desktop v${TARGET_STABLE} Stable (Apple Silicon DMG) from:"
@@ -117,7 +120,7 @@ if [[ "$AUDIT_ONLY" -eq 0 ]]; then
   echo "[3/6] Thin-Client Config Generation (${CONFIG_FILE})"
 
   CONFIG_PAYLOAD="$(cat << 'YAML'
-# MAEGA TEAM — Tier A (M1/M2 MacBook Air) Thin-Client Hermes Config (v1.1.2 Stable)
+# MAEGA TEAM — Tier A (M1/M2 MacBook Air) Thin-Client Hermes Config (v1.1.3 Stable)
 # All heavy inference runs on remote APIs; heavy builds run on Hermes Cloud / Hostinger KVM SSH.
 runtime:
   mode: thin-client
@@ -126,7 +129,6 @@ runtime:
   background_updates: true
 
 security:
-  # [TEMP-AUDIT: v1.1.2 -> keep false until Stable >= v1.2.0 enforces left-core migration gate]
   allow_lazy_installs: false
 
 model:
@@ -244,37 +246,14 @@ else
   echo "[3-5/6] Skipped config/secrets/SSH writes (--audit-only mode)."
 fi
 
-# Step 6: Version-Aware Security, Config & macOS PTY Audits
+# Step 6: Permanent Supply-Chain & Plugin Hygiene Audits
+# (Note: All 4 pre-v1.1.3 temporary audits — allow_lazy_installs migration warning,
+#  smart_model_routing key, hosted-plugin proxy isolation warning, and macOS PTY leak —
+#  were retired on 2027-01-02 after landing natively in Hermes Agent v1.1.3 Stable.)
 echo ""
-echo "[6/6] Security, Plugin & macOS Workstation Audits"
-TEMP_AUDITS_NEEDED=1
-if [[ -n "${HERMES_SEMVER}" ]] && version_ge "${HERMES_SEMVER}" "${RETIRE_TEMP_AUDITS_AT}"; then
-  TEMP_AUDITS_NEEDED=0
-  echo "  INFO : Detected Hermes v${HERMES_SEMVER} (>= v${RETIRE_TEMP_AUDITS_AT})."
-  echo "         Pre-v1.2.0 temporary audits below are ELIGIBLE FOR RETIREMENT via @rsi-governor."
-fi
-
-# 6A. [TEMP-AUDIT: v1.1.2 -> retire when Stable >= v1.2.0 (commit 32eb4766)]
+echo "[6/6] Supply-Chain & Plugin Hygiene Audits"
 if [[ -d "${HERMES_DIR}" ]]; then
-  LAZY_MATCHES="$(grep -rnE 'allow_lazy_installs|user_allowed_commands' "${HERMES_DIR}" 2>/dev/null || true)"
-  if [[ -n "${LAZY_MATCHES}" ]]; then
-    echo "  [OK]   allow_lazy_installs / user_allowed_commands found:"
-    printf '%s\n' "${LAZY_MATCHES}" | sed 's/^/           /'
-  else
-    echo "  [WARN] allow_lazy_installs / user_allowed_commands not explicitly set in ${HERMES_DIR}."
-    echo "         Add 'security: { allow_lazy_installs: false }' to block unattended plugin migrations."
-  fi
-
-  # 6B. [TEMP-AUDIT: v1.1.2 -> retire when Stable >= v1.2.0 (commit a508770e)]
-  STALE_KEY="$(grep -rn 'smart_model_routing' "${HERMES_DIR}" 2>/dev/null || true)"
-  if [[ -n "${STALE_KEY}" ]]; then
-    echo "  [WARN] Deprecated 'smart_model_routing' wizard key detected (removed in Dec 29 Canary a508770e):"
-    printf '%s\n' "${STALE_KEY}" | sed 's/^/           /'
-  else
-    echo "  [OK]   Zero stale 'smart_model_routing' wizard keys in ${HERMES_DIR}."
-  fi
-
-  # 6C. [PERMANENT: v1.1.0+ skill supply-chain hygiene]
+  # 6A. [PERMANENT: v1.1.0+ skill supply-chain hygiene]
   LEGACY_REG="$(grep -rniE 'skills\.sh|clawhub' "${HERMES_DIR}" 2>/dev/null || true)"
   if [[ -n "${LEGACY_REG}" ]]; then
     echo "  [WARN] Dropped skill registry reference (skills.sh / ClawHub) detected:"
@@ -287,28 +266,10 @@ else
   echo "  [INFO] ${HERMES_DIR} does not exist yet; skipping existing-config grep audits."
 fi
 
-# 6D. [TEMP-AUDIT: v1.1.2 -> update/retire when Stable >= v1.2.0 (commits 52aa6250 & 1304c8c7)]
+# 6B. [PERMANENT: plugin auto-update visibility]
 if command -v hermes >/dev/null 2>&1; then
   PLUGIN_AUTO="$(hermes plugins auto-update status 2>/dev/null || echo 'unavailable')"
   echo "  [INFO] Plugin auto-update status: ${PLUGIN_AUTO}"
-  if [[ "${TEMP_AUDITS_NEEDED}" -eq 1 ]]; then
-    echo "  [WARN] On v1.1.2 Stable, do NOT install untrusted hosted plugins on profiles holding"
-    echo "         Staging/Prod devops-bot tokens until v1.2.0 ships proxy/dashboard credential isolation."
-  fi
-fi
-
-# 6E. [TEMP-AUDIT: v1.1.2 -> retire when Stable >= v1.2.0 (commit e6ec422c macOS PTY fix)]
-if [[ "$OS_NAME" == "Darwin" ]]; then
-  PTY_MAX="$(sysctl -n kern.tty.ptmx_max 2>/dev/null || echo 0)"
-  PTY_USED="$(ls /dev/ttys* 2>/dev/null | wc -l | tr -d ' ')"
-  if [[ "$PTY_MAX" -gt 0 ]]; then
-    PTY_PCT="$(( PTY_USED * 100 / PTY_MAX ))"
-    echo "  [INFO] macOS PTY usage: ${PTY_USED} / ${PTY_MAX} (${PTY_PCT}%)"
-    if [[ "${TEMP_AUDITS_NEEDED}" -eq 1 && "$PTY_PCT" -ge 60 ]]; then
-      echo "  [WARN] High macOS PTY usage on v1.1.2 Stable! Close idle Hermes terminals or test Canary"
-      echo "         (macOS PTY leak fix e6ec422c ships in v1.2.0 Stable)."
-    fi
-  fi
 fi
 
 echo ""
